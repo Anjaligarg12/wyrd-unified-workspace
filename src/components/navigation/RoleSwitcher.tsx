@@ -30,7 +30,7 @@ export function RoleSwitcher() {
     <div className="space-y-1.5">
       <div className="flex items-center justify-between px-0.5">
         <span className="text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">
-          Active role
+          Demo role
         </span>
         {role === 'editor' ? (
           <Shield className="h-3.5 w-3.5 text-wait-client-fg" aria-hidden="true" />
@@ -40,7 +40,7 @@ export function RoleSwitcher() {
       </div>
       <div
         role="group"
-        aria-label="Switch workspace role"
+        aria-label="Switch demo workspace role"
         className="grid grid-cols-2 gap-1 rounded-sm border border-border bg-surface-subtle p-1"
       >
         {ROLE_ORDER.map((roleId) => {
@@ -59,15 +59,16 @@ export function RoleSwitcher() {
                   : 'text-text-secondary hover:text-text-primary',
               )}
             >
-              {def.shortLabel}
+              {def.label}
             </button>
           );
         })}
       </div>
-      <p className="px-0.5 text-[11px] leading-snug text-text-muted">
+      <p className="px-0.5 text-[10.5px] leading-snug text-text-muted">
         {role === 'editor'
-          ? 'Restricted: Projects & Clients only.'
-          : 'Full access across all 5 modules.'}
+          ? 'Home, Projects, Clients & Design System only.'
+          : 'All 7 views (Admin).'}
+        {' '}Frontend-only demo.
       </p>
     </div>
   );

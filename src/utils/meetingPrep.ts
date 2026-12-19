@@ -7,6 +7,7 @@ import type {
 } from './meetingPrepTypes';
 import { formatCurrency } from './currency';
 import { formatRelativeDay, formatShortDate, isDueToday, isOverdue } from './date';
+import { isFinanceOnlyMessage, sanitizeFinanceText } from './permissions';
 import { getTeamMemberById } from './selectors';
 import type { WorkspaceDataset } from '@/types';
 
@@ -38,20 +39,6 @@ export interface AgendaPoint {
   sourceCode: string;
   route: string;
   ballInCourt: BallInCourt;
-}
-
-const INVOICE_CODE_REGEX = /\bINV-\d{4}-\d+\b/g;
-
-export function isFinanceOnlyMessage(senderRole: string, subject: string): boolean {
-  return (
-    /finance controller|accounts payable/i.test(senderRole) ||
-    /remittance|invoice/i.test(subject)
-  );
-}
-
-export function sanitizeFinanceText(text: string, allowFinance: boolean): string {
-  if (allowFinance) return text;
-  return text.replace(INVOICE_CODE_REGEX, '[finance ref hidden]');
 }
 
 export function buildClientActionItems(

@@ -151,7 +151,7 @@ export function ComponentShowcase() {
             label="Studio workspace ID (disabled)"
             defaultValue="wyrd-media-labs-prod"
             disabled
-            hint="Managed centrally by Studio Lead."
+            hint="Managed centrally by Admin."
           />
         </div>
       </Card>

@@ -15,7 +15,7 @@ import { canAccessModule } from '@/utils/permissions';
 const STORAGE_KEY = 'wyrd-role';
 
 const ROLE_USER_IDS: Record<UserRole, string> = {
-  studio_lead: 'tm_anjali',
+  admin: 'tm_anjali',
   editor: 'tm_kabir',
 };
 
@@ -33,7 +33,8 @@ function getInitialRole(): UserRole {
   if (typeof window === 'undefined') return DEFAULT_ROLE;
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'studio_lead' || saved === 'editor') return saved;
+    if (saved === 'admin' || saved === 'editor') return saved;
+    if (saved === 'studio_lead') return 'admin';
   } catch {
     // Ignore storage access errors
   }

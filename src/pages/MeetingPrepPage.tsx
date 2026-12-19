@@ -384,7 +384,12 @@ export function MeetingPrepPage() {
             description={`${bundle.client.industry} · ${bundle.client.contacts.length} contact${bundle.client.contacts.length === 1 ? '' : 's'}`}
           />
           <p className="mt-3 text-xs leading-relaxed text-text-secondary">
-            {bundle.client.summary}
+            {canViewFinance
+              ? bundle.client.summary
+              : bundle.client.summary.replace(
+                  /\s+and an overdue milestone invoice/gi,
+                  '',
+                )}
           </p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {bundle.client.contacts.map((contact) => (

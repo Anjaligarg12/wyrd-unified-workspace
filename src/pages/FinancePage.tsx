@@ -149,7 +149,7 @@ export function FinancePage() {
     <div className="space-y-6">
       <PageHeader
         breadcrumbs={[{ label: 'Modules' }, { label: 'Finance' }]}
-        eyebrow="Finance module · Studio Lead only"
+        eyebrow="Finance module · Admin only"
         title="Finance"
         subtitle="Track invoices, outstanding balances, overdue receivables, and retainer drafts. Multi-currency totals stay separated cleanly."
         actions={

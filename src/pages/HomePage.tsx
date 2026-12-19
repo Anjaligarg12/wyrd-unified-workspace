@@ -34,6 +34,7 @@ import {
   formatFullDate,
   getModuleAttentionSummaries,
   getUnifiedAttentionItems,
+  isFinanceOnlyMessage,
 } from '@/utils';
 
 type ScopeFilter = 'all' | 'overdue' | 'today' | 'team' | 'client';
@@ -45,12 +46,9 @@ export function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const feedRef = useRef<HTMLDivElement | null>(null);
 
-  // Derive accessible modules and attention items strictly from live typed data + role permissions
+  // Derive accessible modules and attention items strictly from live typed data + centralized role permissions
   const accessibleAttentionItems = useMemo(
-    () =>
-      getUnifiedAttentionItems(workspaceDataset).filter((item) =>
-        canAccess(item.module),
-      ),
+    () => getUnifiedAttentionItems(workspaceDataset, canAccess),
     [canAccess],
   );
 
@@ -76,7 +74,10 @@ export function HomePage() {
     (item) => item.isOverdue || item.isDueToday,
   ).length;
   const unreadMessagesCount = workspaceDataset.messages.filter(
-    (msg) => canAccess('clients') && msg.unread,
+    (msg) =>
+      canAccess('clients') &&
+      msg.unread &&
+      (canAccess('finance') || !isFinanceOnlyMessage(msg.senderRole, msg.subject)),
   ).length;
 
   const filteredItems = useMemo(() => {

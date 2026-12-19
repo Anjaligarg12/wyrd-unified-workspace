@@ -42,12 +42,22 @@ src/
 └── utils/             # Currency, deterministic dates, permissions, cross-module selectors
 ```
 
-## Role-Based Access
+## Role-Based Access (Frontend-Only Demo)
 
-- **Studio Lead (`studio_lead`)**: Full access across Home, Projects, Clients, Finance, Hiring, Sales, and Design System.
-- **Editor (`editor`)**: Restricted access strictly to **Projects** and **Clients**. Direct visits to restricted routes display an `AccessRestricted` fallback (or redirect `/` to `/projects`), and cross-module Finance/Sales/Hiring slices inside Meeting Prep are hidden.
+> **Important:** Role switching in this workspace is a **frontend-only permission demonstration**, not production authentication or server-side authorization.
+
+Centralized permission rules live in [`src/config/roles.ts`](src/config/roles.ts) and [`src/utils/permissions.ts`](src/utils/permissions.ts):
+
+| Role | Allowed Views | Restricted Views |
+| --- | --- | --- |
+| **Admin (`admin`)** | Home, Projects, Clients, Finance, Hiring, Sales, Design System | None |
+| **Editor (`editor`)** | Home, Projects, Clients, Design System | Finance, Hiring, Sales (hidden from nav, excluded from Home metrics/feed/search and Meeting Prep, blocked on direct URL access with `AccessRestricted`) |
+
+- Demo role persists in `localStorage` (`wyrd-role`) across reloads.
+- Switching roles from a restricted page safely navigates to an allowed route (`/`).
 
 ## Milestone Status
 
-- **Milestone 1 (Complete):** Project foundation, design tokens, theme & role management, typed data models, relational mock dataset, routing, and reusable UI primitives.
-- **Milestone 2+ (Upcoming):** Full interactive Home triage, Projects/Clients workflows, Meeting Prep workspace, Finance/Hiring/Sales views, and expanded Design System documentation.
+- **Milestone 1–5 (Complete):** Architecture, design tokens, 8 reusable component families, unified Home dashboard, 5 functional modules, and cross-module Client Meeting Preparation screen.
+- **Milestone 6 (Complete):** Centralized Admin vs. Editor role-based access demonstration with cross-module data isolation and invoice-reference sanitization.
+- **Milestone 7 (Upcoming):** Final QA, performance, polish, and submission readiness.

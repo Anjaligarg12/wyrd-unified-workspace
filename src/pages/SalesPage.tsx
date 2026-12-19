@@ -166,7 +166,7 @@ export function SalesPage() {
     <div className="space-y-6">
       <PageHeader
         breadcrumbs={[{ label: 'Modules' }, { label: 'Sales' }]}
-        eyebrow="Pipeline module · Studio Lead only"
+        eyebrow="Pipeline module · Admin only"
         title="Sales"
         subtitle="Retainer renewals, expansions, and new client proposals linked to active studio accounts."
         actions={

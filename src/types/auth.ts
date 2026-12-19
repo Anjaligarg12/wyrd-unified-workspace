@@ -1,6 +1,6 @@
 import type { ModuleId } from './common';
 
-export type UserRole = 'studio_lead' | 'editor';
+export type UserRole = 'admin' | 'editor';
 
 export interface RoleDefinition {
   id: UserRole;

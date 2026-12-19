@@ -28,9 +28,10 @@ import {
   formatCurrency,
   formatDateTime,
   formatRelativeTimestamp,
-  getLatestClientMessage,
   getMessagesForClient,
   getTeamMemberById,
+  isFinanceOnlyMessage,
+  sanitizeFinanceText,
 } from '@/utils';
 
 const HEALTH_TONES: Record<ClientHealth, StatusTagTone> = {
@@ -41,6 +42,7 @@ const HEALTH_TONES: Record<ClientHealth, StatusTagTone> = {
 
 export function ClientsPage() {
   const { canAccess } = useRole();
+  const canViewFinance = canAccess('finance');
   const [query, setQuery] = useState('');
   const [healthTab, setHealthTab] = useState<'all' | ClientHealth>('all');
   const [tierTab, setTierTab] = useState<'all' | ClientTier>('all');
@@ -58,9 +60,12 @@ export function ClientsPage() {
     const pendingApprovals = workspaceDataset.projects.filter(
       (p) => p.status === 'in_review' && p.ballInCourt === 'client',
     ).length;
-    const unreadComms = workspaceDataset.messages.filter((m) => m.unread).length;
+    const unreadComms = workspaceDataset.messages.filter(
+      (m) =>
+        m.unread && (canViewFinance || !isFinanceOnlyMessage(m.senderRole, m.subject)),
+    ).length;
     return { needAttention, totalActiveProjects, pendingApprovals, unreadComms };
-  }, [clients]);
+  }, [clients, canViewFinance]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -88,7 +93,9 @@ export function ClientsPage() {
     ? workspaceDataset.projects.filter((p) => p.clientId === selectedClient.id)
     : [];
   const selectedMessages = selectedClient
-    ? getMessagesForClient(workspaceDataset, selectedClient.id)
+    ? getMessagesForClient(workspaceDataset, selectedClient.id).filter(
+        (m) => canViewFinance || !isFinanceOnlyMessage(m.senderRole, m.subject),
+      )
     : [];
   const selectedInvoices = selectedClient
     ? workspaceDataset.invoices.filter((i) => i.clientId === selectedClient.id)
@@ -208,10 +215,20 @@ export function ClientsPage() {
                 const pendingApprovals = activeProjects.filter(
                   (p) => p.status === 'in_review' || p.status === 'blocked',
                 ).length;
-                const latestMessage = getLatestClientMessage(
+                const latestMessage = getMessagesForClient(
                   workspaceDataset,
                   client.id,
+                ).find(
+                  (m) =>
+                    canViewFinance ||
+                    !isFinanceOnlyMessage(m.senderRole, m.subject),
                 );
+                const visibleSummary = canViewFinance
+                  ? client.summary
+                  : client.summary.replace(
+                      /\s+and an overdue milestone invoice/gi,
+                      '',
+                    );
 
                 return (
                   <Card
@@ -235,7 +252,7 @@ export function ClientsPage() {
                       </div>
 
                       <p className="text-xs leading-relaxed text-text-secondary">
-                        {client.summary}
+                        {visibleSummary}
                       </p>
 
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
@@ -275,7 +292,7 @@ export function ClientsPage() {
                             </span>
                           </div>
                           <p className="mt-1 line-clamp-2 text-xs text-text-secondary">
-                            {latestMessage.preview}
+                            {sanitizeFinanceText(latestMessage.preview, canViewFinance)}
                           </p>
                         </div>
                       ) : null}
@@ -373,7 +390,12 @@ export function ClientsPage() {
         {selectedClient ? (
           <>
             <p className="text-[13.5px] leading-relaxed text-text-secondary">
-              {selectedClient.summary}
+              {canViewFinance
+                ? selectedClient.summary
+                : selectedClient.summary.replace(
+                    /\s+and an overdue milestone invoice/gi,
+                    '',
+                  )}
             </p>
 
             {selectedClient.nextMeetingAt ? (
@@ -447,12 +469,16 @@ export function ClientsPage() {
                     className="rounded-sm border border-border bg-surface-subtle/40 p-3 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-text-primary">{msg.subject}</span>
+                      <span className="font-medium text-text-primary">
+                        {sanitizeFinanceText(msg.subject, canViewFinance)}
+                      </span>
                       <span className="font-mono text-[10.5px] text-text-muted">
                         {formatRelativeTimestamp(msg.sentAt, workspaceDataset.referenceDate)}
                       </span>
                     </div>
-                    <p className="mt-1 text-text-secondary">{msg.body}</p>
+                    <p className="mt-1 text-text-secondary">
+                      {sanitizeFinanceText(msg.body, canViewFinance)}
+                    </p>
                     <p className="mt-1.5 text-[11px] text-text-muted">
                       {msg.senderName} · {msg.channel.replace('_', ' ')}
                     </p>

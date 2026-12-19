@@ -116,7 +116,7 @@ export function HiringPage() {
     <div className="space-y-6">
       <PageHeader
         breadcrumbs={[{ label: 'Modules' }, { label: 'Hiring' }]}
-        eyebrow="Talent module · Studio Lead only"
+        eyebrow="Talent module · Admin only"
         title="Hiring"
         subtitle="Open roles tied to active project demand, candidate pipeline, upcoming interviews, and pending hiring decisions."
         actions={

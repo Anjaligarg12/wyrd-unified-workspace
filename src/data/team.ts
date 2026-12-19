@@ -8,7 +8,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     title: 'Studio Lead',
     department: 'Production',
     email: 'anjali@wyrdmedia.studio',
-    role: 'studio_lead',
+    role: 'admin',
   },
   {
     id: 'tm_kabir',
@@ -35,7 +35,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     title: 'Creative Director',
     department: 'Design',
     email: 'rohan@wyrdmedia.studio',
-    role: 'studio_lead',
+    role: 'admin',
   },
   {
     id: 'tm_devika',
@@ -44,7 +44,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     title: 'Account & Growth Lead',
     department: 'Growth',
     email: 'devika@wyrdmedia.studio',
-    role: 'studio_lead',
+    role: 'admin',
   },
   {
     id: 'tm_sameer',
@@ -53,6 +53,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     title: 'Producer & Operations',
     department: 'Operations',
     email: 'sameer@wyrdmedia.studio',
-    role: 'studio_lead',
+    role: 'admin',
   },
 ];
