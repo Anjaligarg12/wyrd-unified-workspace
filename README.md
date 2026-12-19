@@ -2,8 +2,9 @@
 
 Part 2 of the **Wyrd Media Labs Frontend Developer Intern** assignment. This unified internal workspace brings five creative production studio modules under one calm, editorial home — harmonized with Part 1 ([All Work Dashboard](https://wyrd-all-work-dashboard.vercel.app/)).
 
-**Author:** Anjali Garg  
-**Live Demo:** _Not yet deployed — pending deployment approval_ (`vercel.json` SPA rewrite config is ready for Vercel).
+**Live Demo:** https://wyrd-unified-workspace-nu.vercel.app/  
+**GitHub Repository:** https://github.com/Anjaligarg12/wyrd-unified-workspace  
+**Author:** Anjali Garg — Frontend Developer | UI/UX Designer
 
 ---
 
@@ -161,7 +162,6 @@ Tested locally against the production build (`vite preview`) using TypeScript st
 - **No ESLint or unit test runner configured:** Verification relied on strict `tsc`, `vite build`, relational ID checks, and headless Chrome end-to-end checks.
 - **Static sample code inside Design System:** `/design-system` intentionally displays static typography/alert sample strings such as `INV-2026-138` for documentation; these are not live Finance records.
 - **Manual visual contrast check:** Colour tokens were carried forward from Part 1's AA/AAA-calibrated palette; an automated axe/Lighthouse contrast score was not run in this environment.
-- **Not yet deployed:** Live URL is pending user approval to push and deploy on Vercel.
 
 ---
 
@@ -171,13 +171,13 @@ To stay transparent about my workflow on this assignment:
 
 - **Antigravity (AI coding assistant):** Assisted with repository scaffolding, TypeScript architecture, component implementation, Tailwind CSS token mapping, debugging, headless browser QA scripts, screenshot capture, and README drafting.
 - **ChatGPT:** Assisted with milestone planning, structuring requirements/prompts, and reviewing design trade-offs.
-- **Author's role (Anjali Garg):** Defined the assignment goals and visual continuity with Part 1 (*Warm Editorial Studio* / *Studio Obsidian*), approved milestone scope and architecture decisions (including role boundaries, above-the-fold client message requirement, and simulated-action labeling), reviewed milestone outputs, and holds responsibility for final manual verification and submission approval prior to pushing or deploying.
+- **Author's role (Anjali Garg):** Defined the assignment goals and visual continuity with Part 1 (*Warm Editorial Studio* / *Studio Obsidian*), approved milestone scope and architecture decisions (including role boundaries, above-the-fold client message requirement, and simulated-action labeling), reviewed milestone outputs, and holds responsibility for final manual verification and submission approval.
 
 ---
 
 ## Repository History
 
-Local commits on `main` (not pushed):
+Milestone commits on `main`:
 - `e4d08d6` — `feat: initialize unified workspace architecture and typed data models`
 - `ec9450e` — `feat: implement shared navigation and reusable design system`
 - `7c747ac` — `feat: build cross-module home dashboard and daily attention feed`
@@ -185,3 +185,4 @@ Local commits on `main` (not pushed):
 - `23bef17` — `feat: build cross-module client meeting preparation experience`
 - `62f1609` — `feat: implement role-aware navigation and restricted workspace access`
 - `3f020b4` — `fix: polish reduced motion date format vercel spa config and chunking`
+- `14ffda0` — `docs: finalize unified workspace assignment and quality assurance`
