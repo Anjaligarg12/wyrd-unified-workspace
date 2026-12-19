@@ -290,7 +290,7 @@ export function HomePage() {
               <Input
                 aria-label="Search attention items"
                 containerClassName="w-full md:w-72"
-                placeholder="Search title, client, code, owner…"
+                placeholder="Search title, client, code…"
                 leftIcon={<Search className="h-3.5 w-3.5" />}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

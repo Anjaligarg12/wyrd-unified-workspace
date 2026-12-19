@@ -16,7 +16,7 @@ export function DesignSystemPage() {
           { label: 'Workspace', to: '/' },
           { label: 'Design System' },
         ]}
-        eyebrow="System reference · Milestone 2"
+        eyebrow="System reference · Warm Editorial & Obsidian"
         title="Design System"
         subtitle="Warm Editorial Studio (light) and Studio Obsidian (dark) foundations, token reference, and the eight reusable component families powering the workspace."
         actions={

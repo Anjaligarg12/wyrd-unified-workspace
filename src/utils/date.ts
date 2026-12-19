@@ -15,12 +15,12 @@ export function formatShortDate(input: ISODateString): string {
 }
 
 export function formatFullDate(input: ISODateString): string {
-  return new Intl.DateTimeFormat('en-IN', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(input));
+  const date = new Date(input);
+  const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'short' }).format(date);
+  const day = new Intl.DateTimeFormat('en-IN', { day: 'numeric' }).format(date);
+  const month = new Intl.DateTimeFormat('en-IN', { month: 'short' }).format(date);
+  const year = new Intl.DateTimeFormat('en-IN', { year: 'numeric' }).format(date);
+  return `${weekday}, ${day} ${month} ${year}`;
 }
 
 export function formatDateTime(input: ISODateString): string {
