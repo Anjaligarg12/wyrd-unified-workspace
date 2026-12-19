@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FolderKanban, Search } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { workspaceDataset } from '@/data';
 import {
   BallInCourtBadge,
@@ -21,8 +22,16 @@ import {
 import { getClientById, isOverdue } from '@/utils';
 
 export function ProjectsPage() {
-  const [query, setQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const focusParam = searchParams.get('focus') ?? '';
+  const [query, setQuery] = useState(focusParam);
   const [scopeTab, setScopeTab] = useState('all');
+
+  useEffect(() => {
+    if (focusParam) {
+      setQuery(focusParam);
+    }
+  }, [focusParam]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -38,6 +47,15 @@ export function ProjectsPage() {
       );
     });
   }, [query, scopeTab]);
+
+  const clearFilters = () => {
+    setQuery('');
+    setScopeTab('all');
+    if (focusParam) {
+      searchParams.delete('focus');
+      setSearchParams(searchParams, { replace: true });
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -68,7 +86,7 @@ export function ProjectsPage() {
               leftIcon={<Search className="h-3.5 w-3.5" />}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              onClear={() => setQuery('')}
+              onClear={clearFilters}
             />
           }
         />
@@ -109,9 +127,13 @@ export function ProjectsPage() {
                   const overdue =
                     project.status !== 'delivered' &&
                     isOverdue(project.dueDate, workspaceDataset.referenceDate);
+                  const isFocused =
+                    Boolean(focusParam) &&
+                    project.code.toLowerCase() === focusParam.toLowerCase();
                   return (
                     <TableRow
                       key={project.id}
+                      selected={isFocused}
                       tone={
                         overdue
                           ? 'overdue'
@@ -149,14 +171,7 @@ export function ProjectsPage() {
               title="No matching projects"
               description="Try another search query or switch back to all projects."
               action={
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    setQuery('');
-                    setScopeTab('all');
-                  }}
-                >
+                <Button variant="secondary" size="sm" onClick={clearFilters}>
                   Clear filters
                 </Button>
               }
