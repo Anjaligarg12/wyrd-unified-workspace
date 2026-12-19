@@ -1,12 +1,12 @@
 import { TrendingUp } from 'lucide-react';
 import { workspaceDataset } from '@/data';
 import {
-  Badge,
   BallInCourtBadge,
   Card,
   CardHeader,
   EmptyState,
   PageHeader,
+  StatusTag,
 } from '@/components/ui';
 import { formatCurrency } from '@/utils';
 
@@ -14,16 +14,17 @@ export function SalesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        breadcrumbs={[{ label: 'Modules' }, { label: 'Sales' }]}
         eyebrow="Pipeline module · Studio Lead only"
         title="Sales"
         subtitle="Foundation shell connecting retainer renewals, account expansions, and new client proposals."
         actions={
-          <Badge tone="neutral">
+          <StatusTag tone="neutral">
             <span className="font-mono tabular-nums">
               {workspaceDataset.sales.length}
             </span>{' '}
             opportunities
-          </Badge>
+          </StatusTag>
         }
       />
 
@@ -60,9 +61,10 @@ export function SalesPage() {
       </Card>
 
       <EmptyState
+        compact
         icon={TrendingUp}
         title="Pipeline stages & forecasts arrive in Milestone 3"
-        description="Weighted pipeline metrics, follow-up queues, and stage progression controls will build on this structure."
+        description="Weighted pipeline metrics, follow-up queues, and stage progression controls will build on this shell."
       />
     </div>
   );

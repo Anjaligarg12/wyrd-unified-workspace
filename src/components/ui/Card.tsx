@@ -1,13 +1,25 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
+export type CardVariant = 'default' | 'subtle' | 'interactive' | 'accent';
+
+const variantClasses: Record<CardVariant, string> = {
+  default: 'border-border bg-surface',
+  subtle: 'border-border bg-surface-subtle/60',
+  interactive:
+    'border-border bg-surface transition-colors duration-150 hover:border-border-strong hover:bg-surface-hover focus-within:border-accent/60',
+  accent: 'border-border-strong border-l-4 border-l-accent bg-surface',
+};
+
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
+  variant?: CardVariant;
   padded?: boolean;
 }
 
 export function Card({
   children,
+  variant = 'default',
   className,
   padded = true,
   ...props
@@ -15,7 +27,8 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-md border border-border bg-surface',
+        'rounded-md border',
+        variantClasses[variant],
         padded && 'p-5',
         className,
       )}
@@ -55,6 +68,24 @@ export function CardHeader({
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
+    </div>
+  );
+}
+
+interface CardFooterProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function CardFooter({ children, className }: CardFooterProps) {
+  return (
+    <div
+      className={cn(
+        'mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-text-muted',
+        className,
+      )}
+    >
+      {children}
     </div>
   );
 }

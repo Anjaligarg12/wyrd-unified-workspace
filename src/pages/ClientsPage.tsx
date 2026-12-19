@@ -2,11 +2,12 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { workspaceDataset } from '@/data';
 import {
-  Badge,
   Button,
   Card,
+  CardFooter,
   CardHeader,
   PageHeader,
+  StatusTag,
 } from '@/components/ui';
 import { getLatestClientMessage } from '@/utils';
 
@@ -14,23 +15,24 @@ export function ClientsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        breadcrumbs={[{ label: 'Modules' }, { label: 'Clients' }]}
         eyebrow="Relationships module · Role: Lead & Editor"
         title="Clients"
         subtitle="Directory shell linked to projects, messages, invoices, sales, and hiring through stable client IDs."
         actions={
-          <Badge tone="neutral">
+          <StatusTag tone="neutral">
             <span className="font-mono tabular-nums">
               {workspaceDataset.clients.length}
             </span>{' '}
             active clients
-          </Badge>
+          </StatusTag>
         }
       />
 
       <Card>
         <CardHeader
           title="Client index & meeting prep routes"
-          description="Select any client to inspect the cross-module meeting preparation route scaffold."
+          description="Select any client to inspect the cross-module meeting preparation screen."
         />
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
           {workspaceDataset.clients.map((client) => {
@@ -45,9 +47,10 @@ export function ClientsPage() {
                   ? 'progress'
                   : 'overdue';
             return (
-              <div
+              <Card
                 key={client.id}
-                className="flex flex-col justify-between rounded-sm border border-border bg-surface-subtle/40 p-4"
+                variant="subtle"
+                className="flex flex-col justify-between p-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -59,9 +62,9 @@ export function ClientsPage() {
                         {client.name}
                       </h3>
                     </div>
-                    <Badge tone={healthTone}>
+                    <StatusTag tone={healthTone} dot>
                       {client.health.replace('_', ' ')}
-                    </Badge>
+                    </StatusTag>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
                     {client.summary}
@@ -75,18 +78,21 @@ export function ClientsPage() {
                     </p>
                   ) : null}
                 </div>
-                <div className="mt-4 flex items-center justify-between">
+                <CardFooter className="mt-4 pt-3">
                   <span className="text-[11px] text-text-muted">
                     {client.industry}
                   </span>
                   <Link to={`/clients/${client.id}/prep`}>
-                    <Button variant="secondary" size="sm">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                    >
                       Meeting prep
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
                   </Link>
-                </div>
-              </div>
+                </CardFooter>
+              </Card>
             );
           })}
         </div>

@@ -8,14 +8,21 @@ import {
   type ReactNode,
 } from 'react';
 import { DEFAULT_ROLE, ROLES } from '@/config/roles';
-import type { ModuleId, RoleDefinition, UserRole } from '@/types';
+import { TEAM_MEMBERS } from '@/data/team';
+import type { ModuleId, RoleDefinition, TeamMember, UserRole } from '@/types';
 import { canAccessModule } from '@/utils/permissions';
 
 const STORAGE_KEY = 'wyrd-role';
 
+const ROLE_USER_IDS: Record<UserRole, string> = {
+  studio_lead: 'tm_anjali',
+  editor: 'tm_kabir',
+};
+
 interface RoleContextValue {
   role: UserRole;
   roleConfig: RoleDefinition;
+  currentUser: TeamMember;
   setRole: (next: UserRole) => void;
   canAccess: (moduleId: ModuleId) => boolean;
 }
@@ -53,14 +60,22 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     [role],
   );
 
+  const currentUser = useMemo(() => {
+    const targetId = ROLE_USER_IDS[role];
+    return (
+      TEAM_MEMBERS.find((member) => member.id === targetId) ?? TEAM_MEMBERS[0]
+    );
+  }, [role]);
+
   const value = useMemo(
     () => ({
       role,
       roleConfig: ROLES[role],
+      currentUser,
       setRole,
       canAccess,
     }),
-    [role, setRole, canAccess],
+    [role, currentUser, setRole, canAccess],
   );
 
   return <RoleContext.Provider value={value}>{children}</RoleContext.Provider>;

@@ -1,15 +1,16 @@
-import { ArrowLeft, Lock, MessageSquareText } from 'lucide-react';
+import { Lock, MessageSquareText } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useRole } from '@/context/RoleContext';
 import { workspaceDataset } from '@/data';
 import {
-  Badge,
+  Alert,
   BallInCourtBadge,
   Button,
   Card,
   CardHeader,
   EmptyState,
   PageHeader,
+  StatusTag,
 } from '@/components/ui';
 import {
   formatDateTime,
@@ -44,27 +45,12 @@ export function MeetingPrepPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
-        <Link
-          to="/clients"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-text-primary"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Back to Clients
-        </Link>
-        <div className="flex items-center gap-2">
-          <BallInCourtBadge value="client" compact />
-          <span className="font-mono text-xs text-text-muted tabular-nums">
-            {bundle.waitingOnClientCount}
-          </span>
-          <BallInCourtBadge value="team" compact />
-          <span className="font-mono text-xs text-text-muted tabular-nums">
-            {bundle.waitingOnTeamCount}
-          </span>
-        </div>
-      </div>
-
       <PageHeader
+        breadcrumbs={[
+          { label: 'Clients', to: '/clients' },
+          { label: bundle.client.name },
+          { label: 'Meeting prep' },
+        ]}
         eyebrow={`Meeting prep · ${bundle.client.code}`}
         title={bundle.client.name}
         subtitle={
@@ -72,14 +58,23 @@ export function MeetingPrepPage() {
             ? `${bundle.client.nextMeetingTitle} · ${formatDateTime(bundle.client.nextMeetingAt)}`
             : bundle.client.summary
         }
+        actions={
+          <div className="flex items-center gap-2">
+            <BallInCourtBadge value="client" compact />
+            <span className="font-mono text-xs text-text-muted tabular-nums">
+              {bundle.waitingOnClientCount}
+            </span>
+            <BallInCourtBadge value="team" compact />
+            <span className="font-mono text-xs text-text-muted tabular-nums">
+              {bundle.waitingOnTeamCount}
+            </span>
+          </div>
+        }
       />
 
       {/* Latest client message anchored above the fold on standard laptops */}
       {bundle.latestMessage ? (
-        <section
-          aria-label="Latest client message"
-          className="rounded-md border border-border-strong border-l-4 border-l-accent bg-surface p-4"
-        >
+        <Card variant="accent" className="p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MessageSquareText
@@ -90,7 +85,7 @@ export function MeetingPrepPage() {
                 Latest client message · {bundle.latestMessage.channel.replace('_', ' ')}
               </span>
               {bundle.latestMessage.unread ? (
-                <Badge tone="accent">Unread</Badge>
+                <StatusTag tone="accent">Unread</StatusTag>
               ) : null}
             </div>
             <span className="font-mono text-xs text-text-muted tabular-nums">
@@ -109,7 +104,7 @@ export function MeetingPrepPage() {
           <p className="mt-2 text-xs text-text-muted">
             {bundle.latestMessage.senderName} — {bundle.latestMessage.senderRole}
           </p>
-        </section>
+        </Card>
       ) : null}
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -145,33 +140,32 @@ export function MeetingPrepPage() {
           />
           {canViewFinance || canViewSales || canViewHiring ? (
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-sm border border-border bg-surface-subtle p-3">
+              <Card variant="subtle" className="p-3">
                 <p className="text-[11px] text-text-muted uppercase">Invoices</p>
                 <p className="mt-1 font-serif text-xl text-text-primary tabular-nums">
                   {bundle.invoices.length}
                 </p>
-              </div>
-              <div className="rounded-sm border border-border bg-surface-subtle p-3">
+              </Card>
+              <Card variant="subtle" className="p-3">
                 <p className="text-[11px] text-text-muted uppercase">Sales</p>
                 <p className="mt-1 font-serif text-xl text-text-primary tabular-nums">
                   {bundle.sales.length}
                 </p>
-              </div>
-              <div className="rounded-sm border border-border bg-surface-subtle p-3">
+              </Card>
+              <Card variant="subtle" className="p-3">
                 <p className="text-[11px] text-text-muted uppercase">Hiring</p>
                 <p className="mt-1 font-serif text-xl text-text-primary tabular-nums">
                   {bundle.hiring.length}
                 </p>
-              </div>
+              </Card>
             </div>
           ) : (
-            <div className="mt-3 flex items-center gap-2.5 rounded-sm border border-wait-client-border bg-wait-client-bg p-3 text-xs text-wait-client-fg">
-              <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                Finance, Sales, and Hiring details are hidden under the restricted
-                Editor role.
+            <Alert tone="accent" className="mt-3">
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Finance, Sales, and Hiring details are hidden under the restricted Editor role.
               </span>
-            </div>
+            </Alert>
           )}
         </Card>
       </div>

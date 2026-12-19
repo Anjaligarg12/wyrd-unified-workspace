@@ -1,28 +1,29 @@
 import { Briefcase } from 'lucide-react';
 import { workspaceDataset } from '@/data';
 import {
-  Badge,
   BallInCourtBadge,
   Card,
   CardHeader,
   EmptyState,
   PageHeader,
+  StatusTag,
 } from '@/components/ui';
 
 export function HiringPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        breadcrumbs={[{ label: 'Modules' }, { label: 'Hiring' }]}
         eyebrow="Talent module · Studio Lead only"
         title="Hiring"
         subtitle="Foundation shell connecting open creative production roles directly to client demand and active projects."
         actions={
-          <Badge tone="neutral">
+          <StatusTag tone="neutral">
             <span className="font-mono tabular-nums">
               {workspaceDataset.hiring.length}
             </span>{' '}
             roles
-          </Badge>
+          </StatusTag>
         }
       />
 
@@ -46,9 +47,9 @@ export function HiringPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Badge tone={role.stage === 'filled' ? 'done' : 'progress'}>
+                <StatusTag tone={role.stage === 'filled' ? 'done' : 'progress'} dot>
                   {role.stage.replace('_', ' ')}
-                </Badge>
+                </StatusTag>
                 <BallInCourtBadge value={role.ballInCourt} compact />
               </div>
             </li>
@@ -57,9 +58,10 @@ export function HiringPage() {
       </Card>
 
       <EmptyState
+        compact
         icon={Briefcase}
         title="Candidate pipeline views arrive in Milestone 3"
-        description="Stage filters, interview schedules, and project-capacity links will layer cleanly onto this schema."
+        description="Stage filters, interview schedules, and project-capacity links will layer cleanly onto this shell."
       />
     </div>
   );

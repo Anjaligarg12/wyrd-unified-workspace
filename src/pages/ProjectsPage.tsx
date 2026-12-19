@@ -1,29 +1,58 @@
-import { FolderKanban } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { FolderKanban, Search } from 'lucide-react';
 import { workspaceDataset } from '@/data';
 import {
-  Badge,
   BallInCourtBadge,
+  Button,
   Card,
   CardHeader,
   EmptyState,
+  Input,
   PageHeader,
+  StatusTag,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+  Tabs,
 } from '@/components/ui';
-import { getClientById } from '@/utils';
+import { getClientById, isOverdue } from '@/utils';
 
 export function ProjectsPage() {
+  const [query, setQuery] = useState('');
+  const [scopeTab, setScopeTab] = useState('all');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return workspaceDataset.projects.filter((project) => {
+      if (scopeTab === 'client' && project.ballInCourt !== 'client') return false;
+      if (scopeTab === 'team' && project.ballInCourt !== 'team') return false;
+      if (!q) return true;
+      const client = getClientById(workspaceDataset, project.clientId);
+      return (
+        project.title.toLowerCase().includes(q) ||
+        project.code.toLowerCase().includes(q) ||
+        (client?.name.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [query, scopeTab]);
+
   return (
     <div className="space-y-6">
       <PageHeader
+        breadcrumbs={[{ label: 'Modules' }, { label: 'Projects' }]}
         eyebrow="Production module · Role: Lead & Editor"
         title="Projects"
-        subtitle="Foundation shell wired to the typed Projects dataset. Interactive filtering, grouping, and detail drawers will be built in Milestone 2."
+        subtitle="Built with the shared Input, Tabs, TableRow, StatusTag, Card, and EmptyState component families."
         actions={
-          <Badge tone="neutral">
+          <StatusTag tone="neutral">
             <span className="font-mono tabular-nums">
               {workspaceDataset.projects.length}
             </span>{' '}
             seeded projects
-          </Badge>
+          </StatusTag>
         }
       />
 
@@ -31,51 +60,110 @@ export function ProjectsPage() {
         <CardHeader
           title="Linked project records"
           description="Each record links to clientId, ownerId, relatedInvoiceIds, and ballInCourt state."
+          action={
+            <Input
+              aria-label="Filter projects"
+              containerClassName="w-full sm:w-64"
+              placeholder="Search code, title, client…"
+              leftIcon={<Search className="h-3.5 w-3.5" />}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onClear={() => setQuery('')}
+            />
+          }
         />
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
-            <thead>
-              <tr className="border-b border-border text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">
-                <th className="py-2.5 pr-4">Code</th>
-                <th className="py-2.5 pr-4">Project</th>
-                <th className="py-2.5 pr-4">Client</th>
-                <th className="py-2.5 pr-4">Ownership</th>
-                <th className="py-2.5">Due</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {workspaceDataset.projects.map((project) => {
-                const client = getClientById(workspaceDataset, project.clientId);
-                return (
-                  <tr key={project.id} className="hover:bg-surface-hover">
-                    <td className="py-2.5 pr-4 font-mono text-xs text-text-muted">
-                      {project.code}
-                    </td>
-                    <td className="py-2.5 pr-4 font-medium text-text-primary">
-                      {project.title}
-                    </td>
-                    <td className="py-2.5 pr-4 text-text-secondary">
-                      {client?.name ?? project.clientId}
-                    </td>
-                    <td className="py-2.5 pr-4">
-                      <BallInCourtBadge value={project.ballInCourt} compact />
-                    </td>
-                    <td className="py-2.5 font-mono text-xs text-text-secondary tabular-nums">
-                      {project.dueDate}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+
+        <div className="mt-4 space-y-4">
+          <Tabs
+            ariaLabel="Filter projects by ownership"
+            variant="segmented"
+            value={scopeTab}
+            onChange={setScopeTab}
+            items={[
+              { id: 'all', label: 'All', count: workspaceDataset.projects.length },
+              {
+                id: 'client',
+                label: 'Waiting on client',
+                count: workspaceDataset.projects.filter((p) => p.ballInCourt === 'client').length,
+              },
+              {
+                id: 'team',
+                label: 'Waiting on team',
+                count: workspaceDataset.projects.filter((p) => p.ballInCourt === 'team').length,
+              },
+            ]}
+          />
+
+          {filtered.length > 0 ? (
+            <TableContainer>
+              <TableHead>
+                <TableHeaderCell>Code</TableHeaderCell>
+                <TableHeaderCell>Project</TableHeaderCell>
+                <TableHeaderCell>Client</TableHeaderCell>
+                <TableHeaderCell>Ownership</TableHeaderCell>
+                <TableHeaderCell>Due</TableHeaderCell>
+              </TableHead>
+              <TableBody>
+                {filtered.map((project) => {
+                  const client = getClientById(workspaceDataset, project.clientId);
+                  const overdue =
+                    project.status !== 'delivered' &&
+                    isOverdue(project.dueDate, workspaceDataset.referenceDate);
+                  return (
+                    <TableRow
+                      key={project.id}
+                      tone={
+                        overdue
+                          ? 'overdue'
+                          : project.ballInCourt === 'client'
+                            ? 'client'
+                            : project.ballInCourt === 'team'
+                              ? 'team'
+                              : 'default'
+                      }
+                    >
+                      <TableCell className="font-mono text-xs text-text-muted">
+                        {project.code}
+                      </TableCell>
+                      <TableCell className="font-medium text-text-primary">
+                        {project.title}
+                      </TableCell>
+                      <TableCell className="text-text-secondary">
+                        {client?.name ?? project.clientId}
+                      </TableCell>
+                      <TableCell>
+                        <BallInCourtBadge value={project.ballInCourt} compact />
+                      </TableCell>
+                      <TableCell className="font-mono text-xs text-text-secondary tabular-nums">
+                        {project.dueDate}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </TableContainer>
+          ) : (
+            <EmptyState
+              compact
+              icon={FolderKanban}
+              title="No matching projects"
+              description="Try another search query or switch back to all projects."
+              action={
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setQuery('');
+                    setScopeTab('all');
+                  }}
+                >
+                  Clear filters
+                </Button>
+              }
+            />
+          )}
         </div>
       </Card>
-
-      <EmptyState
-        icon={FolderKanban}
-        title="Full Projects workspace queued for Milestone 2"
-        description="Board views, client/team ownership filters, status transitions, and deliverable drawers will layer onto this foundation."
-      />
     </div>
   );
 }
