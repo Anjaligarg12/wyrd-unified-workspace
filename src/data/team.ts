@@ -1,0 +1,58 @@
+import type { TeamMember } from '@/types';
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'tm_anjali',
+    name: 'Anjali Garg',
+    initials: 'AG',
+    title: 'Studio Lead',
+    department: 'Production',
+    email: 'anjali@wyrdmedia.studio',
+    role: 'studio_lead',
+  },
+  {
+    id: 'tm_kabir',
+    name: 'Kabir Mehta',
+    initials: 'KM',
+    title: 'Senior Film Editor',
+    department: 'Editorial',
+    email: 'kabir@wyrdmedia.studio',
+    role: 'editor',
+  },
+  {
+    id: 'tm_nisha',
+    name: 'Nisha Rao',
+    initials: 'NR',
+    title: 'Motion & Finishing Editor',
+    department: 'Editorial',
+    email: 'nisha@wyrdmedia.studio',
+    role: 'editor',
+  },
+  {
+    id: 'tm_rohan',
+    name: 'Rohan Kapoor',
+    initials: 'RK',
+    title: 'Creative Director',
+    department: 'Design',
+    email: 'rohan@wyrdmedia.studio',
+    role: 'studio_lead',
+  },
+  {
+    id: 'tm_devika',
+    name: 'Devika Nair',
+    initials: 'DN',
+    title: 'Account & Growth Lead',
+    department: 'Growth',
+    email: 'devika@wyrdmedia.studio',
+    role: 'studio_lead',
+  },
+  {
+    id: 'tm_sameer',
+    name: 'Sameer Joshi',
+    initials: 'SJ',
+    title: 'Producer & Operations',
+    department: 'Operations',
+    email: 'sameer@wyrdmedia.studio',
+    role: 'studio_lead',
+  },
+];
