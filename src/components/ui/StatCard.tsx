@@ -25,6 +25,8 @@ export function StatCard({
   icon,
   className,
 }: StatCardProps) {
+  const isLongValue = String(value).length > 10;
+
   return (
     <div
       className={cn(
@@ -39,7 +41,12 @@ export function StatCard({
         </span>
         {icon ? <span className="text-text-muted">{icon}</span> : null}
       </div>
-      <div className="mt-1.5 font-serif text-[26px] font-normal leading-none tracking-[-0.02em] text-text-primary tabular-nums">
+      <div
+        className={cn(
+          'mt-1.5 font-serif font-normal leading-tight tracking-[-0.02em] text-text-primary tabular-nums',
+          isLongValue ? 'text-[19px]' : 'text-[26px] leading-none',
+        )}
+      >
         {value}
       </div>
       {hint ? (

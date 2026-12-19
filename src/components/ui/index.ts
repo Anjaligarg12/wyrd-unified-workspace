@@ -4,6 +4,7 @@ export * from './BallInCourtBadge';
 export * from './Breadcrumbs';
 export * from './Button';
 export * from './Card';
+export * from './DetailDrawer';
 export * from './EmptyState';
 export * from './Input';
 export * from './PageHeader';

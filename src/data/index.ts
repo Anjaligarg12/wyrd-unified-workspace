@@ -1,4 +1,5 @@
 import type { WorkspaceDataset } from '@/types';
+import { CANDIDATES } from './candidates';
 import { CLIENTS } from './clients';
 import { HIRING_REQUIREMENTS } from './hiring';
 import { INVOICES } from './invoices';
@@ -25,6 +26,7 @@ export const workspaceDataset: WorkspaceDataset = {
 };
 
 export {
+  CANDIDATES,
   CLIENT_MESSAGES,
   CLIENTS,
   HIRING_REQUIREMENTS,

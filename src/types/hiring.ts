@@ -24,3 +24,28 @@ export interface HiringRequirement {
   interviewsScheduled: number;
   summary: string;
 }
+
+export type CandidateStatus =
+  | 'portfolio_review'
+  | 'interview_scheduled'
+  | 'pending_decision'
+  | 'offer_extended'
+  | 'on_hold'
+  | 'approved';
+
+export interface Candidate {
+  id: string;
+  code: string;
+  name: string;
+  roleId: string;
+  status: CandidateStatus;
+  location: string;
+  experienceYears: number;
+  interviewerId: string;
+  interviewAt?: ISODateString;
+  interviewFormat?: 'Portfolio Call' | 'Technical Review' | 'Founder Chat';
+  ballInCourt: BallInCourt;
+  decisionNeeded: boolean;
+  summary: string;
+  highlights: string[];
+}
